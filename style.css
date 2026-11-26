@@ -162,7 +162,7 @@ button {
     padding: 30px 25px 25px;
 
     overflow: hidden;
-    cursor: pointer;
+    cursor: default;
 
     color: var(--gold-light);
 
@@ -230,11 +230,6 @@ button {
         0 0 35px rgba(216, 182, 108, 0.13),
         inset 0 0 0 7px rgba(216, 182, 108, 0.1),
         inset 0 0 0 8px rgba(216, 182, 108, 0.35);
-}
-
-.gift-cover:focus-visible {
-    outline: 3px solid var(--gold-light);
-    outline-offset: 7px;
 }
 
 .cover-top-label,
@@ -399,8 +394,12 @@ button {
     z-index: 2;
 
     margin-top: 2px;
+    padding: 8px 12px;
 
     color: #fff1cc;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
 
     font-family:
         "Noto Sans Bengali",
@@ -410,6 +409,20 @@ button {
     font-size: 1.15rem;
     font-weight: 700;
     letter-spacing: 0.03em;
+
+    transition:
+        color 250ms ease,
+        transform 250ms ease;
+}
+
+.cover-open-text:hover {
+    color: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+.cover-open-text:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 3px;
 }
 
 .cover-bottom-label {
