@@ -1,95 +1,109 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="bn">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#19172d">
-    <title>A Birthday Gift For You</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#19172d" />
+    <title>একটি ছোট্ট জন্মদিনের উপহার</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
 </head>
 
 <body>
-
-    <canvas id="sparkCanvas" aria-hidden="true"></canvas>
-
     <main class="experience">
 
-        <!-- Opening Screen -->
+        <!-- প্রথম স্ক্রিন -->
         <section class="opening" id="opening">
 
             <div class="opening-copy">
                 <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
 
                 <h1>
-                    আজকের দিনটা
-                    <span>একটু বেশি <em>বিশেষ।</em></span>
+                    আজকের দিনটা বিশেষ নয়,
+                    <span>শুধু <em>তোমার জন্য।</em></span>
                 </h1>
 
                 <p class="opening-note">
-                    তোমার জন্য ছোট্ট একটি উপহার...
+                    তোমার জন্য ছোট্ট একটি উপহার,
+                    যত্ন করে সাজিয়ে রাখা।
                 </p>
+            </div>
 
-                <button class="open-button" id="openLetter" type="button">
-                    <span>উপহারটি দেখো</span>
-                    <span aria-hidden="true">↗</span>
+            <!-- খামের পরিবর্তে Gift Card -->
+            <div class="gift-card-area">
+
+                <button class="gift-cover" id="openGift" type="button" aria-label="গিফট খুলুন">
+                    <span class="cover-top-label">A SPECIAL PRESENT</span>
+
+                    <span class="cover-title">GIFT</span>
+
+                    <span class="gift-art" aria-hidden="true">
+                        <span class="gift-box">
+                            <span class="gift-lid"></span>
+                            <span class="gift-ribbon"></span>
+                            <span class="gift-bow"></span>
+                        </span>
+                        <span class="gift-spark spark-one">✦</span>
+                        <span class="gift-spark spark-two">✧</span>
+                        <span class="gift-spark spark-three">✦</span>
+                    </span>
+
+                    <span class="cover-divider"></span>
+
+                    <span class="cover-open-text">গিফট খুলুন</span>
+                    <span class="cover-bottom-label">MADE WITH CARE</span>
                 </button>
+
             </div>
 
-            <!-- Gift Illustration -->
-            <div class="sealed-letter" aria-hidden="true">
-                <div class="envelope-back"></div>
-                <div class="letter-card">
-                    <span>GIFT</span>
-                </div>
-                <div class="envelope-flap"></div>
-                <div class="envelope-front"></div>
-                <div class="wax-seal"><span>✦</span></div>
-            </div>
+            <span class="orb orb-one"></span>
+            <span class="orb orb-two"></span>
 
         </section>
 
-        <!-- Birthday Gift Card -->
+
+        <!-- গিফট খোলার পরের মূল কার্ড -->
         <section class="letter-stage" id="letterStage" aria-hidden="true">
 
-            <article class="letter-shell">
+            <article class="gift-message-card">
 
-                <header class="letter-header">
-                    <span class="card-brand">A LITTLE GIFT</span>
-                    <span class="card-number">NO. 001</span>
+                <header class="message-header">
+                    <span>A LITTLE GIFT</span>
+                    <span>JUST FOR YOU</span>
                 </header>
 
-                <div class="letter-body">
+                <div class="message-content">
 
-                    <p class="card-kicker">A SPECIAL DAY • JUST FOR YOU</p>
+                    <p class="message-kicker">A DAY TO CELEBRATE YOU</p>
 
-                    <h2 class="gift-title">GIFT<span>.</span></h2>
+                    <h2 class="message-title">GIFT<span>.</span></h2>
 
-                    <div class="card-divider">
-                        <span></span>
+                    <div class="message-decoration">
                         <span>✦</span>
-                        <span></span>
                     </div>
 
-                    <p class="dear">প্রিয় তুমি,</p>
+                    <p class="message-dear">প্রিয় তুমি,</p>
 
-                    <div class="typed-message" id="typedMessage"></div>
+                    <div class="gift-message" id="typedMessage" aria-live="polite"></div>
 
                     <div class="birthday-wish">
-                        <p>WITH LOVE & WARM WISHES</p>
-                        <h3>শুভ জন্মদিন!</h3>
-                        <span>তুমি সবসময় ভালো থেকো।</span>
-                    </div>
+                        <p class="wish-kicker">WITH LOVE & BEST WISHES</p>
 
-                    <button class="wish-button" id="wishButton" type="button">
-                        আরও একটি ছোট্ট উপহার <span>↗</span>
-                    </button>
+                        <h3>শুভ জন্মদিন!</h3>
+
+                        <p class="wish-description">
+                            তুমি সবসময় ভালো থেকো।
+                        </p>
+
+                        <span class="wish-star">✦</span>
+                    </div>
 
                 </div>
 
-                <footer class="letter-footer">
-                    <span>MADE WITH CARE</span>
-                    <span>26 · 11 · 2026</span>
+                <footer class="message-footer">
+                    <span>MADE FOR YOU</span>
+                    <span>WITH LOVE ♡</span>
                 </footer>
 
             </article>
@@ -97,30 +111,6 @@
         </section>
 
     </main>
-
-    <!-- Final Message -->
-    <div class="closing-card" id="closingCard" role="dialog" aria-modal="true" aria-labelledby="closingTitle"
-        aria-hidden="true">
-
-        <button class="close-card" id="closeCard" type="button" aria-label="বন্ধ করো">×</button>
-
-        <p class="closing-kicker">A LITTLE WISH</p>
-
-        <h2 id="closingTitle">
-            তোমার দিনগুলো হোক <em>আলোকিত।</em>
-        </h2>
-
-        <p>
-            নতুন বছর, নতুন স্বপ্ন আর অসংখ্য সুন্দর মুহূর্ত
-            তোমার জীবনে এসে ধরা দিক।
-        </p>
-
-        <div class="signature">With love ✦</div>
-
-    </div>
-
-    <script src="script.js"></script>
-
 </body>
 
 </html>

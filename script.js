@@ -1,16 +1,10 @@
+const opening = document.getElementById("opening");
+const openGift = document.getElementById("openGift");
+const letterStage = document.getElementById("letterStage");
+const typedMessage = document.getElementById("typedMessage");
 
-const opening = document.querySelector("#opening");
-const openButton = document.querySelector("#openLetter");
-const sealedLetter = document.querySelector(".sealed-letter");
-
-const letterStage = document.querySelector("#letterStage");
-const typedMessage = document.querySelector("#typedMessage");
-
-const wishButton = document.querySelector("#wishButton");
-const closingCard = document.querySelector("#closingCard");
-const closeCard = document.querySelector("#closeCard");
-
-const message = [
+// জন্মদিনের জন্য ১০ লাইনের বার্তা
+const messageLines = [
   "জীবনের প্রতিটি দিন তোমার জন্য সুন্দর হয়ে উঠুক।",
   "তোমার মুখের হাসিটা কখনো মলিন না হোক।",
   "ছোট ছোট আনন্দে ভরে উঠুক তোমার প্রতিটি মুহূর্ত।",
@@ -21,190 +15,50 @@ const message = [
   "প্রতিটি সকাল নিয়ে আসুক নতুন আশা।",
   "জীবন তোমাকে দিক অসংখ্য সুন্দর স্মৃতি।",
   "আর তোমার হাসিটা থাকুক সবসময় এমনই সুন্দর।"
-].join("\n");
+];
 
 let typingTimer = null;
+let hasOpened = false;
 
-// Typewriter Effect
-function typeMessage() {
+// অক্ষর ধরে ধরে বার্তা দেখানো
+function startTyping() {
   clearInterval(typingTimer);
 
   typedMessage.textContent = "";
 
-  let index = 0;
+  const fullMessage = messageLines.join("\n");
+  let currentIndex = 0;
 
   typingTimer = setInterval(() => {
+    typedMessage.textContent += fullMessage[currentIndex];
 
-    if (index >= message.length) {
+    currentIndex++;
+
+    if (currentIndex >= fullMessage.length) {
       clearInterval(typingTimer);
-      return;
+      typingTimer = null;
     }
-
-    typedMessage.textContent += message[index];
-    index++;
-
-  }, 55);
+  }, 38);
 }
 
-// Open Gift
-openButton.addEventListener("click", () => {
+// Gift Card-এ ক্লিক করলে মূল কার্ড খুলবে
+openGift.addEventListener("click", () => {
+  if (hasOpened) return;
 
-  sealedLetter.classList.add("is-open");
+  hasOpened = true;
 
-  setTimeout(() => {
-    opening.classList.add("is-leaving");
-  }, 180);
+  // প্রথম স্ক্রিন ধীরে অদৃশ্য হবে
+  opening.classList.add("is-leaving");
 
+  // এরপর মূল Gift Card দেখা যাবে
   setTimeout(() => {
     letterStage.classList.add("is-visible");
     letterStage.setAttribute("aria-hidden", "false");
 
-    typeMessage();
+    // বার্তা লেখা শুরু হবে
+    setTimeout(() => {
+      startTyping();
+    }, 650);
 
-  }, 850);
-
+  }, 550);
 });
-
-// Final Message
-wishButton.addEventListener("click", () => {
-
-  closingCard.classList.add("is-visible");
-  closingCard.setAttribute("aria-hidden", "false");
-
-  closeCard.focus();
-
-  launchCelebration();
-
-});
-
-// Close Final Message
-closeCard.addEventListener("click", () => {
-
-  closingCard.classList.remove("is-visible");
-  closingCard.setAttribute("aria-hidden", "true");
-
-  wishButton.focus();
-
-});
-
-// Escape Key
-closingCard.addEventListener("keydown", (event) => {
-
-  if (event.key === "Escape") {
-    closeCard.click();
-  }
-
-});
-
-// Celebration Animation
-const canvas = document.querySelector("#sparkCanvas");
-const context = canvas.getContext("2d");
-
-let particles = [];
-
-function resizeCanvas() {
-
-  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-
-  canvas.width = window.innerWidth * pixelRatio;
-  canvas.height = window.innerHeight * pixelRatio;
-
-  canvas.style.width = `${window.innerWidth}px`;
-  canvas.style.height = `${window.innerHeight}px`;
-
-  context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-
-}
-
-function launchCelebration() {
-
-  const colors = [
-    "#ef7e65",
-    "#d85d72",
-    "#d7b76e",
-    "#fffaf0",
-    "#aaa6c1"
-  ];
-
-  particles = [];
-
-  for (let i = 0; i < 110; i++) {
-
-    particles.push({
-
-      x: window.innerWidth / 2,
-      y: window.innerHeight * 0.48,
-
-      vx: (Math.random() - 0.5) * 11,
-      vy: -Math.random() * 9 - 2,
-
-      gravity: 0.09 + Math.random() * 0.08,
-
-      size: 3 + Math.random() * 5,
-
-      color: colors[i % colors.length],
-
-      rotation: Math.random() * Math.PI,
-      spin: (Math.random() - 0.5) * 0.2,
-
-      life: 1
-
-    });
-
-  }
-
-  requestAnimationFrame(drawParticles);
-
-}
-
-function drawParticles() {
-
-  context.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
-  particles.forEach((particle) => {
-
-    particle.x += particle.vx;
-    particle.y += particle.vy;
-
-    particle.vy += particle.gravity;
-    particle.vx *= 0.992;
-
-    particle.rotation += particle.spin;
-    particle.life -= 0.006;
-
-    context.save();
-
-    context.globalAlpha = Math.max(0, particle.life);
-
-    context.translate(particle.x, particle.y);
-    context.rotate(particle.rotation);
-
-    context.fillStyle = particle.color;
-
-    context.fillRect(
-      -particle.size / 2,
-      -particle.size / 3,
-      particle.size,
-      particle.size * 0.66
-    );
-
-    context.restore();
-
-  });
-
-  particles = particles.filter(
-    particle => particle.life > 0 &&
-    particle.y < window.innerHeight + 30
-  );
-
-  if (particles.length) {
-    requestAnimationFrame(drawParticles);
-  } else {
-    context.clearRect(0, 0, window.innerWidth, window.innerHeight);
-  }
-
-}
-
-resizeCanvas();
-
-window.addEventListener("resize", resizeCanvas);

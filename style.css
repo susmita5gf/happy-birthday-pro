@@ -1,292 +1,851 @@
-/* =================================
-   MODERN GIFT CARD REDESIGN
-================================= */
+:root {
+    --ink: #19172d;
+    --violet: #2d2952;
+    --gold: #d8b66c;
+    --gold-light: #f5e4b6;
+    --paper: #fffdf8;
+    --rose: #d85d72;
+    --text: #302b3b;
+}
 
-/* Main Background */
+* {
+    box-sizing: border-box;
+}
+
+html,
 body {
-    background: #19172d;
-    color: #fffaf0;
-    font-family: "Noto Sans Bengali", "Segoe UI", sans-serif;
-}
-
-.experience {
-    background:
-        radial-gradient(circle at 15% 20%, rgba(216, 93, 114, .13), transparent 30rem),
-        radial-gradient(circle at 85% 80%, rgba(215, 183, 110, .10), transparent 25rem),
-        #19172d;
-}
-
-/* Opening Screen */
-.opening h1 {
-    line-height: 1.25;
-    letter-spacing: 0;
-}
-
-.opening h1 span {
-    line-height: 1.4;
-}
-
-.opening-note {
-    font-size: 1.15rem;
-    line-height: 1.8;
-}
-
-.open-button {
-    border-radius: 12px;
-    background: #ef7e65;
-    color: #19172d;
-    border: none;
-    font-weight: 700;
-}
-
-/* Gift Illustration */
-.letter-card {
-    border-radius: 12px;
-    background: #fffaf0;
-    color: #d85d72;
-    font-size: 1.3rem;
-    font-weight: 800;
-    letter-spacing: .3em;
-    padding-top: 45px;
-}
-
-/* Card Background */
-.letter-stage {
-    background: rgba(12, 10, 27, .78);
-    backdrop-filter: blur(12px);
-    padding: 24px;
-}
-
-.letter-shell {
-    width: min(780px, 94vw);
-    max-height: calc(100svh - 48px);
-    overflow-y: auto;
-    border-radius: 22px;
-    background: #fffaf2;
-    color: #302b3b;
-    box-shadow: 0 30px 100px rgba(0, 0, 0, .35);
-    transform: translateY(30px);
-}
-
-/* Header */
-.letter-header {
-    min-height: 65px;
-    border-bottom: 1px solid #e9e0d4;
-    padding: 0 48px;
-    color: #8c8190;
-    font-size: .75rem;
-    letter-spacing: .14em;
-}
-
-.card-brand {
-    font-weight: 800;
-}
-
-.card-number {
-    font-size: .68rem;
-}
-
-/* Main Card Content */
-.letter-body {
-    padding: 45px 64px 42px;
-}
-
-.card-kicker {
-    text-align: center;
-    color: #c47b79;
-    font-size: .7rem;
-    font-weight: 800;
-    letter-spacing: .18em;
+    min-height: 100%;
     margin: 0;
 }
 
-.gift-title {
-    margin: 12px 0 16px;
-    text-align: center;
-    font-family: Georgia, serif;
-    font-size: clamp(4rem, 10vw, 6.5rem);
-    line-height: 1;
-    letter-spacing: .06em;
-    color: #302b3b;
+body {
+    overflow-x: hidden;
+    background: var(--ink);
+    color: #fffaf0;
+    font-family:
+        "Noto Sans Bengali",
+        "Hind Siliguri",
+        "Segoe UI",
+        sans-serif;
 }
 
-.gift-title span {
-    color: #d85d72;
+button {
+    font: inherit;
 }
 
-.card-divider {
-    display: flex;
-    justify-content: center;
+.experience {
+    position: relative;
+    min-height: 100svh;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 78% 18%,
+            rgba(239, 126, 101, 0.12),
+            transparent 24rem),
+        radial-gradient(circle at 14% 82%,
+            rgba(107, 116, 190, 0.12),
+            transparent 22rem),
+        var(--ink);
+}
+
+/* =========================
+   FIRST SCREEN
+========================= */
+
+.opening {
+    position: relative;
+    z-index: 2;
+
+    min-height: 100svh;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+
     align-items: center;
-    gap: 14px;
-    margin: 20px auto 32px;
-    color: #d7a66c;
+    gap: 6vw;
+
+    padding: 70px 9vw;
+
+    transition:
+        opacity 800ms ease,
+        transform 800ms ease;
 }
 
-.card-divider span:first-child,
-.card-divider span:last-child {
-    width: 75px;
-    height: 1px;
-    background: #e6d8c7;
+.opening.is-leaving {
+    opacity: 0;
+    transform: scale(1.035);
+    pointer-events: none;
 }
 
-.dear {
-    color: #c66d7e;
+.opening-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.eyebrow {
+    margin: 0 0 24px;
+
+    color: var(--gold);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+
+    animation: fadeUp 800ms 200ms both;
+}
+
+.opening h1 {
+    margin: 0 0 24px;
+
+    font-family:
+        Georgia,
+        "Noto Serif Bengali",
+        serif;
+
+    font-size: clamp(2.8rem, 6.5vw, 6.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+
+    animation: fadeUp 900ms 350ms both;
+}
+
+.opening h1 span {
+    display: block;
+    margin-top: 10px;
+
+    color: #d9d4ef;
+    font-size: 0.72em;
+}
+
+.opening h1 em {
+    color: var(--gold);
+    font-style: normal;
+}
+
+.opening-note {
+    max-width: 440px;
+    margin: 0;
+
+    color: #aaa6c1;
+    font-family:
+        Georgia,
+        "Noto Serif Bengali",
+        serif;
+
     font-size: 1.05rem;
-    letter-spacing: 0;
-    margin-bottom: 22px;
+    line-height: 1.9;
+
+    animation: fadeUp 900ms 550ms both;
 }
 
-/* Ten-line Message */
-.typed-message {
-    max-width: 100%;
-    min-height: 300px;
-    white-space: pre-line;
-    font-family: "Noto Sans Bengali", sans-serif;
-    font-size: clamp(1.05rem, 2vw, 1.25rem);
-    font-weight: 400;
-    line-height: 2.15;
-    letter-spacing: .01em;
-    color: #514a58;
+/* =========================
+   FIRST SCREEN GIFT CARD
+========================= */
+
+.gift-card-area {
+    display: grid;
+    place-items: center;
+    perspective: 1200px;
 }
 
-/* Birthday Wish */
-.birthday-wish {
+.gift-cover {
+    position: relative;
+
+    width: min(340px, 78vw);
+    aspect-ratio: 0.76;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 30px 25px 25px;
+
+    overflow: hidden;
+    cursor: pointer;
+
+    color: var(--gold-light);
+
+    border: 1px solid rgba(226, 194, 125, 0.85);
+    border-radius: 8px;
+
+    background:
+        linear-gradient(145deg,
+            rgba(255, 255, 255, 0.08),
+            transparent 35%),
+        linear-gradient(145deg,
+            #39304d,
+            #211d35 55%,
+            #171527);
+
+    box-shadow:
+        0 35px 75px rgba(0, 0, 0, 0.4),
+        inset 0 0 0 7px rgba(216, 182, 108, 0.08),
+        inset 0 0 0 8px rgba(216, 182, 108, 0.25);
+
+    transform: rotate(2deg);
+
+    opacity: 0;
+    animation: giftAppear 1000ms 400ms forwards;
+
+    transition:
+        transform 450ms ease,
+        box-shadow 450ms ease,
+        border-color 450ms ease;
+}
+
+.gift-cover::before,
+.gift-cover::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+}
+
+.gift-cover::before {
+    inset: 16px;
+    border: 1px solid rgba(216, 182, 108, 0.24);
+    border-radius: 4px;
+}
+
+.gift-cover::after {
+    width: 220px;
+    height: 220px;
+    right: -120px;
+    top: -120px;
+
+    border: 1px solid rgba(245, 228, 182, 0.22);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 18px rgba(245, 228, 182, 0.025),
+        0 0 0 38px rgba(245, 228, 182, 0.025);
+}
+
+.gift-cover:hover {
+    transform: rotate(0deg) translateY(-8px);
+
+    border-color: #f5e4b6;
+
+    box-shadow:
+        0 45px 85px rgba(0, 0, 0, 0.5),
+        0 0 35px rgba(216, 182, 108, 0.13),
+        inset 0 0 0 7px rgba(216, 182, 108, 0.1),
+        inset 0 0 0 8px rgba(216, 182, 108, 0.35);
+}
+
+.gift-cover:focus-visible {
+    outline: 3px solid var(--gold-light);
+    outline-offset: 7px;
+}
+
+.cover-top-label,
+.cover-bottom-label {
+    position: relative;
+    z-index: 2;
+
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+}
+
+.cover-top-label {
+    margin-top: 5px;
+    color: #c9b783;
+}
+
+.cover-title {
+    position: relative;
+    z-index: 2;
+
+    margin-top: 15px;
+
+    color: #f7e8bd;
+
+    font-family: Georgia, serif;
+    font-size: clamp(3.4rem, 7vw, 4.8rem);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    line-height: 1;
+
+    text-shadow: 0 4px 22px rgba(216, 182, 108, 0.25);
+}
+
+.gift-art {
+    position: relative;
+
+    width: 150px;
+    height: 135px;
+
+    display: grid;
+    place-items: center;
+}
+
+.gift-box {
+    position: relative;
+
+    width: 92px;
+    height: 70px;
+
     margin-top: 28px;
-    padding: 28px 12px;
-    border-top: 1px solid #e9dfd2;
-    border-bottom: 1px solid #e9dfd2;
+
+    border: 1px solid #e5c77f;
+
+    background: linear-gradient(135deg,
+            #c9a45c,
+            #92713d);
+
+    box-shadow: 0 14px 25px rgba(0, 0, 0, 0.3);
+}
+
+.gift-lid {
+    position: absolute;
+
+    width: 108px;
+    height: 20px;
+
+    top: -19px;
+    left: -9px;
+
+    border: 1px solid #f3d99c;
+
+    background: linear-gradient(90deg,
+            #e7cd91,
+            #b58d4c);
+}
+
+.gift-ribbon {
+    position: absolute;
+
+    top: 0;
+    left: 39px;
+
+    width: 14px;
+    height: 100%;
+
+    background: #f2dfae;
+    box-shadow: inset 0 0 0 1px rgba(120, 83, 33, 0.2);
+}
+
+.gift-bow {
+    position: absolute;
+
+    width: 45px;
+    height: 22px;
+
+    top: -36px;
+    left: 23px;
+
+    border: 5px solid #f0d99f;
+    border-radius: 50% 50% 5px 50%;
+
+    transform: rotate(-25deg);
+}
+
+.gift-bow::after {
+    content: "";
+
+    position: absolute;
+    width: 35px;
+    height: 20px;
+
+    left: 19px;
+    top: -3px;
+
+    border: 5px solid #f0d99f;
+    border-radius: 50% 50% 50% 5px;
+
+    transform: rotate(55deg);
+}
+
+.gift-spark {
+    position: absolute;
+    color: #f5e4b6;
+}
+
+.spark-one {
+    top: 5px;
+    left: 2px;
+    font-size: 1.2rem;
+}
+
+.spark-two {
+    top: 28px;
+    right: 0;
+    font-size: 1.6rem;
+}
+
+.spark-three {
+    bottom: 0;
+    right: 16px;
+    font-size: 0.9rem;
+}
+
+.cover-divider {
+    position: relative;
+    z-index: 2;
+
+    width: 48px;
+    height: 1px;
+
+    margin-top: 4px;
+
+    background: linear-gradient(90deg,
+            transparent,
+            var(--gold),
+            transparent);
+}
+
+.cover-open-text {
+    position: relative;
+    z-index: 2;
+
+    margin-top: 2px;
+
+    color: #fff1cc;
+
+    font-family:
+        "Noto Sans Bengali",
+        "Hind Siliguri",
+        sans-serif;
+
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.cover-bottom-label {
+    position: relative;
+    z-index: 2;
+
+    color: #a99a78;
+    font-size: 0.55rem;
+}
+
+/* Background decoration */
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.orb-one {
+    width: 8px;
+    height: 8px;
+
+    right: 10%;
+    top: 22%;
+
+    background: var(--gold);
+
+    box-shadow:
+        60px 110px 0 -2px rgba(215, 183, 110, 0.7),
+        -220px 430px 0 -2px rgba(255, 250, 240, 0.45);
+}
+
+.orb-two {
+    width: 170px;
+    height: 170px;
+
+    right: -100px;
+    bottom: 8%;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* =========================
+   OPENED GIFT STAGE
+========================= */
+
+.letter-stage {
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    padding: 24px;
+
+    visibility: hidden;
+    opacity: 0;
+
+    overflow-y: auto;
+
+    background: rgba(15, 13, 29, 0.78);
+    backdrop-filter: blur(0);
+
+    transition:
+        opacity 650ms ease,
+        backdrop-filter 650ms ease,
+        visibility 0s 650ms;
+}
+
+.letter-stage.is-visible {
+    visibility: visible;
+    opacity: 1;
+
+    backdrop-filter: blur(13px);
+
+    transition:
+        opacity 650ms ease,
+        backdrop-filter 650ms ease;
+}
+
+/* Main white gift card */
+
+.gift-message-card {
+    position: relative;
+
+    width: min(760px, 100%);
+    max-height: calc(100svh - 48px);
+
+    overflow-y: auto;
+
+    color: var(--text);
+
+    border: 1px solid #e9dfce;
+    border-radius: 5px;
+
+    background:
+        radial-gradient(circle at 100% 0,
+            rgba(226, 205, 161, 0.14),
+            transparent 260px),
+        var(--paper);
+
+    box-shadow:
+        0 35px 100px rgba(0, 0, 0, 0.48),
+        inset 0 0 0 7px #fffdf8,
+        inset 0 0 0 8px #eee4d2;
+
+    opacity: 0;
+    transform: translateY(35px) scale(0.98);
+
+    transition:
+        opacity 700ms 150ms ease,
+        transform 800ms 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.letter-stage.is-visible .gift-message-card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Header and footer */
+
+.message-header,
+.message-footer {
+    min-height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 42px;
+
+    color: #92866e;
+    font-family: Georgia, serif;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.message-header {
+    border-bottom: 1px solid #eee7db;
+}
+
+.message-footer {
+    border-top: 1px solid #eee7db;
+}
+
+/* Main content */
+
+.message-content {
+    padding: 42px 58px 38px;
+}
+
+.message-kicker {
+    margin: 0;
+
+    color: #b18b4b;
+
+    text-align: center;
+
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+}
+
+.message-title {
+    margin: 12px 0 0;
+
+    color: #332d3d;
+
+    text-align: center;
+
+    font-family: Georgia, serif;
+    font-size: clamp(3rem, 7vw, 4.7rem);
+    font-weight: 500;
+    letter-spacing: 0.17em;
+    line-height: 1.1;
+}
+
+.message-title span {
+    color: #c49b55;
+}
+
+.message-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin: 17px 0 28px;
+
+    color: #c49b55;
+}
+
+.message-decoration::before,
+.message-decoration::after {
+    content: "";
+
+    width: 55px;
+    height: 1px;
+
+    background: #e4d7bd;
+}
+
+.message-dear {
+    margin: 0 0 17px;
+
+    color: #b06b76;
+
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* Typed message */
+
+.gift-message {
+    min-height: 250px;
+
+    color: #40394a;
+
+    font-family:
+        "Noto Serif Bengali",
+        "Noto Sans Bengali",
+        "Hind Siliguri",
+        serif;
+
+    font-size: clamp(1.02rem, 1.8vw, 1.18rem);
+    font-weight: 400;
+
+    line-height: 2.05;
+
+    white-space: pre-line;
+    overflow-wrap: break-word;
+}
+
+/* Birthday wish in the same card */
+
+.birthday-wish {
+    position: relative;
+
+    margin-top: 30px;
+    padding: 30px 10px 20px;
+
+    border-top: 1px solid #e9dfce;
+
     text-align: center;
 }
 
-.birthday-wish p {
-    color: #ad8a82;
-    font-size: .67rem;
-    font-weight: 800;
-    letter-spacing: .16em;
+.wish-kicker {
     margin: 0 0 12px;
+
+    color: #b18b4b;
+
+    font-family: Georgia, serif;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.17em;
 }
 
 .birthday-wish h3 {
     margin: 0;
-    color: #c85f78;
-    font-family: "Noto Serif Bengali", serif;
-    font-size: clamp(2rem, 5vw, 3.1rem);
-    line-height: 1.5;
+
+    color: #b45f70;
+
+    font-family:
+        "Noto Serif Bengali",
+        "Noto Sans Bengali",
+        serif;
+
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.4;
 }
 
-.birthday-wish span {
-    display: block;
-    margin-top: 8px;
-    color: #746a78;
-    font-size: 1rem;
+.wish-description {
+    margin: 8px 0 0;
+
+    color: #6e6575;
+
+    font-family:
+        "Noto Serif Bengali",
+        "Noto Sans Bengali",
+        serif;
+
+    font-size: 1.05rem;
 }
 
-/* Final Button */
-.wish-button {
-    display: block;
-    margin: 25px auto 0;
-    padding: 12px 20px;
-    border: 1px solid #dfc9bc;
-    border-radius: 30px;
-    color: #a75e70;
-    font-size: .9rem;
-    transition: .3s ease;
+.wish-star {
+    display: inline-block;
+    margin-top: 17px;
+    color: #c49b55;
+    font-size: 1.1rem;
 }
 
-.wish-button:hover {
-    background: #d85d72;
-    color: white;
-    border-color: #d85d72;
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-/* Footer */
-.letter-footer {
-    min-height: 60px;
-    padding: 0 48px;
-    border-top: 1px solid #e9e0d4;
-    color: #a096a0;
-    font-size: .68rem;
-    letter-spacing: .12em;
+@keyframes giftAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) rotate(7deg) scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(2deg) scale(1);
+    }
 }
 
-/* Closing Card */
-.closing-card {
-    border-radius: 20px;
-    background: #fffaf2;
-    color: #302b3b;
-    border: 1px solid #eadccc;
-}
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
 
-.closing-card h2 {
-    line-height: 1.5;
-    letter-spacing: 0;
-}
-
-.closing-card>p:not(.closing-kicker) {
-    color: #716675;
-    line-height: 2;
-}
-
-/* Mobile Responsive */
-@media (max-width: 600px) {
-
+@media (max-width: 800px) {
     .opening {
-        padding: 10vh 22px 25px;
+        grid-template-columns: 1fr;
+        gap: 45px;
+
+        justify-items: center;
+        text-align: center;
+
+        padding: 75px 24px 55px;
+    }
+
+    .opening-copy {
+        max-width: 580px;
     }
 
     .opening h1 {
-        font-size: clamp(2.8rem, 12vw, 4rem);
+        font-size: clamp(2.6rem, 9vw, 4.5rem);
+    }
+
+    .opening-note {
+        margin-inline: auto;
+    }
+
+    .gift-cover {
+        width: min(290px, 72vw);
+    }
+
+    .orb-two {
+        display: none;
+    }
+}
+
+@media (max-width: 520px) {
+    .opening {
+        gap: 35px;
+        padding: 65px 20px 45px;
+    }
+
+    .opening h1 {
+        font-size: clamp(2.25rem, 10vw, 3.5rem);
+    }
+
+    .opening-note {
+        font-size: 0.96rem;
+    }
+
+    .gift-cover {
+        width: min(265px, 76vw);
     }
 
     .letter-stage {
-        padding: 10px;
-        align-items: start;
+        padding: 12px;
+        align-items: center;
     }
 
-    .letter-shell {
-        width: 100%;
-        max-height: calc(100svh - 20px);
-        border-radius: 16px;
+    .gift-message-card {
+        max-height: calc(100svh - 24px);
     }
 
-    .letter-header {
-        padding: 0 18px;
-        min-height: 55px;
+    .message-header,
+    .message-footer {
+        min-height: 48px;
+        padding: 0 19px;
+        font-size: 0.54rem;
+        letter-spacing: 0.1em;
     }
 
-    .letter-body {
-        padding: 32px 22px;
+    .message-content {
+        padding: 32px 23px 28px;
     }
 
-    .gift-title {
-        font-size: 4.2rem;
+    .message-title {
+        font-size: 3.1rem;
     }
 
-    .typed-message {
-        min-height: 350px;
+    .gift-message {
+        min-height: 220px;
         font-size: 1rem;
-        line-height: 2;
+        line-height: 1.95;
+    }
+
+    .message-dear {
+        font-size: 0.95rem;
     }
 
     .birthday-wish {
-        margin-top: 22px;
+        margin-top: 24px;
+        padding-top: 25px;
     }
 
-    .letter-footer {
-        padding: 0 18px;
-        min-height: 52px;
+    .birthday-wish h3 {
+        font-size: 2.1rem;
     }
 
+    .wish-description {
+        font-size: 0.96rem;
+    }
 }
 
-/* Accessibility */
+/* Motion sensitivity */
+
 @media (prefers-reduced-motion: reduce) {
 
     *,
     *::before,
     *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
