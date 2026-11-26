@@ -1,0 +1,292 @@
+/* =================================
+   MODERN GIFT CARD REDESIGN
+================================= */
+
+/* Main Background */
+body {
+    background: #19172d;
+    color: #fffaf0;
+    font-family: "Noto Sans Bengali", "Segoe UI", sans-serif;
+}
+
+.experience {
+    background:
+        radial-gradient(circle at 15% 20%, rgba(216, 93, 114, .13), transparent 30rem),
+        radial-gradient(circle at 85% 80%, rgba(215, 183, 110, .10), transparent 25rem),
+        #19172d;
+}
+
+/* Opening Screen */
+.opening h1 {
+    line-height: 1.25;
+    letter-spacing: 0;
+}
+
+.opening h1 span {
+    line-height: 1.4;
+}
+
+.opening-note {
+    font-size: 1.15rem;
+    line-height: 1.8;
+}
+
+.open-button {
+    border-radius: 12px;
+    background: #ef7e65;
+    color: #19172d;
+    border: none;
+    font-weight: 700;
+}
+
+/* Gift Illustration */
+.letter-card {
+    border-radius: 12px;
+    background: #fffaf0;
+    color: #d85d72;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: .3em;
+    padding-top: 45px;
+}
+
+/* Card Background */
+.letter-stage {
+    background: rgba(12, 10, 27, .78);
+    backdrop-filter: blur(12px);
+    padding: 24px;
+}
+
+.letter-shell {
+    width: min(780px, 94vw);
+    max-height: calc(100svh - 48px);
+    overflow-y: auto;
+    border-radius: 22px;
+    background: #fffaf2;
+    color: #302b3b;
+    box-shadow: 0 30px 100px rgba(0, 0, 0, .35);
+    transform: translateY(30px);
+}
+
+/* Header */
+.letter-header {
+    min-height: 65px;
+    border-bottom: 1px solid #e9e0d4;
+    padding: 0 48px;
+    color: #8c8190;
+    font-size: .75rem;
+    letter-spacing: .14em;
+}
+
+.card-brand {
+    font-weight: 800;
+}
+
+.card-number {
+    font-size: .68rem;
+}
+
+/* Main Card Content */
+.letter-body {
+    padding: 45px 64px 42px;
+}
+
+.card-kicker {
+    text-align: center;
+    color: #c47b79;
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .18em;
+    margin: 0;
+}
+
+.gift-title {
+    margin: 12px 0 16px;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: clamp(4rem, 10vw, 6.5rem);
+    line-height: 1;
+    letter-spacing: .06em;
+    color: #302b3b;
+}
+
+.gift-title span {
+    color: #d85d72;
+}
+
+.card-divider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin: 20px auto 32px;
+    color: #d7a66c;
+}
+
+.card-divider span:first-child,
+.card-divider span:last-child {
+    width: 75px;
+    height: 1px;
+    background: #e6d8c7;
+}
+
+.dear {
+    color: #c66d7e;
+    font-size: 1.05rem;
+    letter-spacing: 0;
+    margin-bottom: 22px;
+}
+
+/* Ten-line Message */
+.typed-message {
+    max-width: 100%;
+    min-height: 300px;
+    white-space: pre-line;
+    font-family: "Noto Sans Bengali", sans-serif;
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    font-weight: 400;
+    line-height: 2.15;
+    letter-spacing: .01em;
+    color: #514a58;
+}
+
+/* Birthday Wish */
+.birthday-wish {
+    margin-top: 28px;
+    padding: 28px 12px;
+    border-top: 1px solid #e9dfd2;
+    border-bottom: 1px solid #e9dfd2;
+    text-align: center;
+}
+
+.birthday-wish p {
+    color: #ad8a82;
+    font-size: .67rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+    margin: 0 0 12px;
+}
+
+.birthday-wish h3 {
+    margin: 0;
+    color: #c85f78;
+    font-family: "Noto Serif Bengali", serif;
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    line-height: 1.5;
+}
+
+.birthday-wish span {
+    display: block;
+    margin-top: 8px;
+    color: #746a78;
+    font-size: 1rem;
+}
+
+/* Final Button */
+.wish-button {
+    display: block;
+    margin: 25px auto 0;
+    padding: 12px 20px;
+    border: 1px solid #dfc9bc;
+    border-radius: 30px;
+    color: #a75e70;
+    font-size: .9rem;
+    transition: .3s ease;
+}
+
+.wish-button:hover {
+    background: #d85d72;
+    color: white;
+    border-color: #d85d72;
+}
+
+/* Footer */
+.letter-footer {
+    min-height: 60px;
+    padding: 0 48px;
+    border-top: 1px solid #e9e0d4;
+    color: #a096a0;
+    font-size: .68rem;
+    letter-spacing: .12em;
+}
+
+/* Closing Card */
+.closing-card {
+    border-radius: 20px;
+    background: #fffaf2;
+    color: #302b3b;
+    border: 1px solid #eadccc;
+}
+
+.closing-card h2 {
+    line-height: 1.5;
+    letter-spacing: 0;
+}
+
+.closing-card>p:not(.closing-kicker) {
+    color: #716675;
+    line-height: 2;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+
+    .opening {
+        padding: 10vh 22px 25px;
+    }
+
+    .opening h1 {
+        font-size: clamp(2.8rem, 12vw, 4rem);
+    }
+
+    .letter-stage {
+        padding: 10px;
+        align-items: start;
+    }
+
+    .letter-shell {
+        width: 100%;
+        max-height: calc(100svh - 20px);
+        border-radius: 16px;
+    }
+
+    .letter-header {
+        padding: 0 18px;
+        min-height: 55px;
+    }
+
+    .letter-body {
+        padding: 32px 22px;
+    }
+
+    .gift-title {
+        font-size: 4.2rem;
+    }
+
+    .typed-message {
+        min-height: 350px;
+        font-size: 1rem;
+        line-height: 2;
+    }
+
+    .birthday-wish {
+        margin-top: 22px;
+    }
+
+    .letter-footer {
+        padding: 0 18px;
+        min-height: 52px;
+    }
+
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
