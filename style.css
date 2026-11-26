@@ -657,6 +657,18 @@ button {
     border-top: 1px solid #e9dfce;
 
     text-align: center;
+
+    opacity: 0;
+    transform: translateY(18px);
+
+    transition:
+        opacity 700ms ease,
+        transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.birthday-wish.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .wish-kicker {
@@ -683,6 +695,13 @@ button {
     font-size: clamp(2rem, 5vw, 3rem);
     font-weight: 700;
     line-height: 1.4;
+
+    transform: scale(0.94);
+    transition: transform 700ms 100ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.birthday-wish.is-revealed h3 {
+    transform: scale(1);
 }
 
 .wish-description {
